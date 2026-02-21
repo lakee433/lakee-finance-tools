@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lakee Byahut - Finance Tools</title>
+
+<meta name="description" content="Free EMI & SIP Calculator by Lakee Byahut. Professional finance tools website for India.">
+<meta name="keywords" content="EMI Calculator India, SIP Calculator, Loan Calculator">
+<meta name="author" content="Lakee Byahut">
+
+<style>
+body{margin:0;font-family:Arial;background:#f4f6f9}
+
+/* Header */
+header{
+  background:#0a3d62;
+  color:white;
+  padding:15px;
+  text-align:center;
+}
+
+/* Logo */
+.logo{
+  font-size:24px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+/* Nav */
+nav{
+  background:#1e3799;
+  text-align:center;
+  padding:10px;
+}
+nav button{
+  margin:5px;
+  padding:8px 12px;
+  border:none;
+  background:#27ae60;
+  color:white;
+  cursor:pointer;
+  border-radius:4px;
+}
+
+/* Container */
+.container{
+  max-width:600px;
+  margin:20px auto;
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1)
+}
+
+input{width:100%;padding:8px;margin:8px 0}
+
+button.calc{
+  width:100%;
+  padding:10px;
+  background:#27ae60;
+  color:white;
+  border:none;
+  border-radius:5px;
+}
+
+.result{
+  margin-top:10px;
+  background:#ecf0f1;
+  padding:10px;
+  border-radius:5px
+}
+
+footer{
+  text-align:center;
+  padding:15px;
+  background:#0a3d62;
+  color:white;
+  margin-top:40px
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">💰 Lakee Finance Tools</div>
+<p>EMI & SIP Calculator by Lakee Byahut</p>
+</header>
+
+<nav>
+<button onclick="showTool('emi')">EMI Calculator</button>
+<button onclick="showTool('sip')">SIP Calculator</button>
+<button onclick="showTool('guide')">Loan Guide</button>
+<button onclick="showTool('privacy')">Privacy Policy</button>
+</nav>
+
+<div class="container">
+
+<!-- EMI -->
+<div id="emi">
+<h2>Loan EMI Calculator</h2>
+
+<label>Loan Amount (₹)</label>
+<input type="number" id="loan">
+
+<label>Interest Rate (% yearly)</label>
+<input type="number" id="rate">
+
+<label>Loan Tenure (Years)</label>
+<input type="number" id="time">
+
+<button class="calc" onclick="calculateEMI()">Calculate EMI</button>
+<div class="result" id="emiResult"></div>
+</div>
+
+<!-- SIP -->
+<div id="sip" style="display:none">
+<h2>SIP Calculator</h2>
+
+<label>Monthly Investment (₹)</label>
+<input type="number" id="sipAmount">
+
+<label>Expected Return (% yearly)</label>
+<input type="number" id="sipRate">
+
+<label>Time (Years)</label>
+<input type="number" id="sipTime">
+
+<button class="calc" onclick="calculateSIP()">Calculate SIP</button>
+<div class="result" id="sipResult"></div>
+</div>
+
+<!-- Guide -->
+<div id="guide" style="display:none">
+<h2>Loan Guide</h2>
+<p>Loan lene se pehle interest rate compare karein. EMI income ka 40% se zyada nahi hona chahiye. Hidden charges aur processing fee check karein.</p>
+<p><strong>Website Owner:</strong> Lakee Byahut</p>
+</div>
+
+<!-- Privacy Policy -->
+<div id="privacy" style="display:none">
+<h2>Privacy Policy</h2>
+<p>This website, owned by Lakee Byahut, does not collect personal data without user consent.</p>
+<p>We may use third-party advertising services like Google AdSense which may use cookies to display relevant ads.</p>
+<p>No financial data entered in calculators is stored on our servers.</p>
+<p>By using this website, you agree to our privacy policy.</p>
+</div>
+
+</div>
+
+<footer>
+© 2026 Lakee Byahut | All Rights Reserved
+</footer>
+
+<script>
+function showTool(tool){
+  document.getElementById("emi").style.display="none";
+  document.getElementById("sip").style.display="none";
+  document.getElementById("guide").style.display="none";
+  document.getElementById("privacy").style.display="none";
+  document.getElementById(tool).style.display="block";
+}
+
+function calculateEMI(){
+  let P = loan.value;
+  let r = rate.value/12/100;
+  let n = time.value*12;
+
+  let EMI = (P*r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
+  EMI = EMI.toFixed(2);
+
+  emiResult.innerHTML = "<h3>Monthly EMI: ₹"+EMI+"</h3>";
+}
+
+function calculateSIP(){
+  let P = sipAmount.value;
+  let r = sipRate.value/100/12;
+  let n = sipTime.value*12;
+
+  let FV = P*((Math.pow(1+r,n)-1)/r)*(1+r);
+  FV = FV.toFixed(2);
+
+  sipResult.innerHTML = "<h3>Future Value: ₹"+FV+"</h3>";
+}
+</script>
+
+</body>
+</html>
